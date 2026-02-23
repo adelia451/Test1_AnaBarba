@@ -24,15 +24,15 @@ Vue.createApp({
         //   { id: 2, text: "Another note" }
         // ];
         
-        this.stickies = [
-            { id: 1, text: "Test note 1" },
-            { id: 2, text: "Test note 2" }
-        ];
-
         // In Commit 3:
         // - REMOVE these hard-coded notes.
         // - DO NOT keep them in the final version.
-        //
+
+        // this.stickies = [
+        //     { id: 1, text: "Test note 1" },
+        //     { id: 2, text: "Test note 2" }
+        // ];
+
         // In Commit 4:
         // - Replace this with a call to loadFromStorage().
     },
@@ -46,21 +46,20 @@ Vue.createApp({
         addStickie() {
             // TODO (Commit 3):
             // Add a new object to this.stickies
-            //
+            this.stickies.push({
             // Required structure:
             // { id: ..., text: "" }
-            //
-            // For id:
-            // - Use crypto.randomUUID() if available
-            // - Otherwise use a fallback (Date.now() + Math.random())
+            id: (crypto?.randomUUID?.() || (Date.now() + Math.random())), // For id: - Use crypto.randomUUID() if available - Otherwise use a fallback (Date.now() + Math.random())
+            text: ""})
+
         },
 
         deleteStickie(id) {
             // TODO (Commit 3):
             // Remove the note that matches the provided id.
-            //
             // Use Array.filter()
             // Reassign the result back to this.stickies
+            this.stickies = this.stickies.filter(sticky => sticky.id != id);
         },
 
         // ================================

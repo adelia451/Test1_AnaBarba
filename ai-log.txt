@@ -1,0 +1,168 @@
+1. PROMPT
+2. RESPONSE
+3. WHAT I USED / CHANGED
+
+### Commit 3 ###
+1. PROMPT
+    How do you make a fallback inline for a constant in vue js
+
+2. RESPONSE
+    Ah! You want to define a **constant in Vue** that might not exist and give it a **fallback value inline**. There are a few ways to do this depending on the context. Here's a breakdown:
+
+    ---
+
+    ### **1. Using the logical OR (`||`) operator**
+
+    This is the simplest way for inline fallback:
+
+    ```javascript
+    const myValue = this.someValue || "default value";
+    ```
+
+    * If `this.someValue` is **falsy** (`undefined`, `null`, `0`, `""`, `false`), it falls back to `"default value"`.
+    * Works anywhere in methods, computed properties, or setup functions.
+
+    ---
+
+    ### **2. Using nullish coalescing (`??`)** ✅ (recommended)
+
+    If you want to **only fall back when the value is `null` or `undefined`**, and allow `0` or empty string, use `??`:
+
+    ```javascript
+    const myValue = this.someValue ?? "default value";
+    ```
+
+    * This is safer than `||` when `0` or `""` are valid values.
+    * Example:
+
+    ```javascript
+    const count = this.itemsCount ?? 10;
+    ```
+
+    * If `itemsCount` is `0`, `count` stays `0` (not 10).
+
+    ---
+
+    ### **3. Inline in a template**
+
+    If you want the fallback directly in your template:
+
+    ```vue
+    <p>{{ someValue || 'Fallback text' }}</p>
+    <p>{{ someValue ?? 'Fallback text' }}</p>
+    ```
+
+    * Works with both `||` and `??`.
+
+    ---
+
+    ### **4. Inside `data` or `computed`**
+
+    ```javascript
+    data() {
+    return {
+        myConstant: this.someValue ?? "default value"
+    };
+    }
+    ```
+
+    * Makes the constant reactive with fallback.
+
+    ---
+
+    💡 **Tip:**
+
+    * Use `??` if you want to ignore only `null`/`undefined`.
+    * Use `||` if you want to ignore all falsy values.
+
+    ---
+
+3. WHAT I USED / CHANGED
+    id: (crypto?.randomUUID?.() || (Date.now() + Math.random()))
+
+    Witht the AI help I saw I had to use || 
+
+### Commit 3 ###
+
+1. PROMPT
+    How do you use Array.filter() in vue.js
+
+2. RESPONSE
+    Using `Array.filter()` in Vue.js works **just like in plain JavaScript**. The main difference is usually that you use it **inside a method, computed property, or directly in the template**. Here’s how:
+
+    ---
+
+    ### **1. Using `filter` in a method**
+
+    ```js
+    export default {
+    data() {
+        return {
+        items: [
+            { name: "Apple", type: "fruit" },
+            { name: "Carrot", type: "vegetable" },
+            { name: "Banana", type: "fruit" },
+        ],
+        };
+    },
+    methods: {
+        getFruits() {
+        return this.items.filter(item => item.type === "fruit");
+        },
+    },
+    };
+    ```
+
+    Then in your template:
+
+    ```html
+    <ul>
+    <li v-for="fruit in getFruits()" :key="fruit.name">{{ fruit.name }}</li>
+    </ul>
+    ```
+
+    ---
+
+    ### **2. Using `filter` in a computed property (better for performance)**
+
+    ```js
+    export default {
+    data() {
+        return {
+        items: [
+            { name: "Apple", type: "fruit" },
+            { name: "Carrot", type: "vegetable" },
+            { name: "Banana", type: "fruit" },
+        ],
+        };
+    },
+    computed: {
+        fruits() {
+        return this.items.filter(item => item.type === "fruit");
+        },
+    },
+    };
+    ```
+
+    Template:
+
+    ```html
+    <ul>
+    <li v-for="fruit in fruits" :key="fruit.name">{{ fruit.name }}</li>
+    </ul>
+    ```
+
+    ---
+
+    ✅ **Key points:**
+
+    * `filter` doesn’t change the original array; it returns a **new array**.
+    * Use **computed** if you want the filtered array to automatically update when `items` changes.
+    * Use **methods** if you want to call filtering on-demand.
+
+    ---
+
+3. WHAT I USED / CHANGED
+    It explained to me what array was used for and showed me the structure of "this.items.filter(item => item.type === "fruit")" 
+    which I substituted with my information to fit my needs:
+    this.stickies = this.stickies.filter(sticky => sticky.id != id);
