@@ -43,9 +43,13 @@ Vue.createApp({
         clearAll() {
             // TODO (Commit 5):
             // 1. Use confirm("Delete all notes?")
-            // 2. If confirmed:
-            //    - Clear the stickies array
-            //    - Remove the localStorage item using this.storageKey
+            if (confirm("Delete all notes?")) {  // 2. If confirmed:
+                // - Clear the stickies array
+                this.stickies = [];
+                // - Remove the localStorage item using this.storageKey
+                localStorage.removeItem(this.storageKey);
+            }
+       
         },
 
         // ================================

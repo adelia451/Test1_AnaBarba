@@ -1,7 +1,3 @@
-1. PROMPT
-2. RESPONSE
-3. WHAT I USED / CHANGED
-
 ### Commit 3 ###
 1. PROMPT
     How do you make a fallback inline for a constant in vue js
@@ -82,8 +78,11 @@
 
     Witht the AI help I saw I had to use || 
 
-### Commit 3 ###
 
+
+
+
+### Commit 3 ###
 1. PROMPT
     How do you use Array.filter() in vue.js
 
@@ -166,3 +165,56 @@
     It explained to me what array was used for and showed me the structure of "this.items.filter(item => item.type === "fruit")" 
     which I substituted with my information to fit my needs:
     this.stickies = this.stickies.filter(sticky => sticky.id != id);
+
+
+
+
+### Commit 5 ###
+1. PROMPT
+    What does confirm do in Vue and how can I make an if statement with it
+
+2. RESPONSE
+    In Vue, `confirm()` works the same as in plain JavaScript—it’s **not a Vue-specific function**. It shows a popup dialog with **“OK”** and **“Cancel”** buttons and **returns a boolean**:
+
+    * `true` if the user clicks **OK**
+    * `false` if the user clicks **Cancel**
+
+    You can use it in an `if` statement like this:
+
+    ```js id="b6yq8s"
+    export default {
+    methods: {
+        deleteItem() {
+        if (confirm("Are you sure you want to delete this?")) {
+            // User clicked OK
+            console.log("Item deleted");
+        } else {
+            // User clicked Cancel
+            console.log("Action cancelled");
+        }
+        },
+    },
+    };
+    ```
+
+    In your template, you can trigger it with a button:
+
+    ```html id="ydnq0c"
+    <button @click="deleteItem">Delete</button>
+    ```
+
+    This is the standard way to confirm user actions in Vue.
+
+3. WHAT I USED / CHANGED
+    This just helped explain what confirm does and how to structure the if statement for this, which I substituted with my own information. 
+    clearAll() {
+            // TODO (Commit 5):
+            // 1. Use confirm("Delete all notes?")
+            if (confirm("Delete all notes?")) {  // 2. If confirmed:
+                // - Clear the stickies array
+                this.stickies = [];
+                // - Remove the localStorage item using this.storageKey
+                localStorage.removeItem(this.storageKey);
+            }
+       
+        },
