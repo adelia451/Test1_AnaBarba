@@ -7,34 +7,10 @@ Vue.createApp({
     },
 
     mounted() {
-        // ================================
-        // COMMIT 2 — Render Notes ONLY
-        // ================================
-        //
-        // For Commit 2:
-        // - DO NOT use localStorage yet.
-        // - Temporarily hard-code TWO example notes here
-        //   so that rendering, v-for, v-model and the
-        //   character counter can be tested.
-        //
-        // Example structure:
-        //
-        // this.stickies = [
-        //   { id: 1, text: "Test note 1" },
-        //   { id: 2, text: "Another note" }
-        // ];
-        
-        // In Commit 3:
-        // - REMOVE these hard-coded notes.
-        // - DO NOT keep them in the final version.
-
-        // this.stickies = [
-        //     { id: 1, text: "Test note 1" },
-        //     { id: 2, text: "Test note 2" }
-        // ];
-
         // In Commit 4:
         // - Replace this with a call to loadFromStorage().
+        this.loadFromStorage();
+    
     },
 
     methods: {
@@ -44,7 +20,6 @@ Vue.createApp({
         // ================================
 
         addStickie() {
-            // TODO (Commit 3):
             // Add a new object to this.stickies
             this.stickies.push({
             // Required structure:
@@ -55,7 +30,6 @@ Vue.createApp({
         },
 
         deleteStickie(id) {
-            // TODO (Commit 3):
             // Remove the note that matches the provided id.
             // Use Array.filter()
             // Reassign the result back to this.stickies
@@ -91,19 +65,21 @@ Vue.createApp({
         saveToStorage() {
             // TODO (Commit 4):
             // Save this.stickies to localStorage.
-            //
             // Must use:
             // JSON.stringify(...)
+            localStorage.setItem(this.storageKey, JSON.stringify(this.stickies));   //same as how we did watch in markdown editor
         },
 
         loadFromStorage() {
             // TODO (Commit 4):
             // Load notes from localStorage.
-            //
-            // Must:
-            // - Use JSON.parse(...)
-            // - If nothing exists, set this.stickies = []
-            //
+            const savedStickies = localStorage.getItem(this.storageKey); //this whole structure is like mounted from markdown editor
+            if (savedStickies) {
+                this.stickies = JSON.parse(savedStickies); // Must: - Use JSON.parse(...)
+            } else {
+                this.stickies = []; // - If nothing exists, set this.stickies = []
+            }
+            
             // In Commit 4:
             // - Call this method from mounted().
             // - Remove hard-coded notes from Commit 2.
@@ -116,6 +92,7 @@ Vue.createApp({
                 // TODO (Commit 4):
                 // Call this.saveToStorage() here so edits
                 // auto-save without clicking any button.
+                this.saveToStorage();
             },
             deep: true
         }
