@@ -82,7 +82,9 @@ main {
 }
 
 .note {
-    background: #fcfa5d;
+ /* QUESTION 10 - remove hardcoded yellow */
+    /* background: #fcfa5d; */
+    /* Add pastel colors */
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
     padding: 0.75rem;
     height: 12rem;
@@ -90,6 +92,11 @@ main {
     flex-direction: column;
     gap: 0.5rem;
 }
+ /* QUESTION 10 - add pastel colors */
+.yellow { background: #fffd7c; }
+.green  { background: #d8ffd6; }
+.blue   { background: #d6f0ff; }
+.pink   { background: #ffd6e8; }
 
 .note textarea {
     flex: 1;

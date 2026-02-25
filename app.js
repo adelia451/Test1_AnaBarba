@@ -25,8 +25,10 @@ Vue.createApp({
             // Required structure:
             // { id: ..., text: "" }
             id: (crypto?.randomUUID?.() || (Date.now() + Math.random())), // For id: - Use crypto.randomUUID() if available - Otherwise use a fallback (Date.now() + Math.random())
-            text: ""})
-
+            text: "",
+            //QUESTION 10////////////
+            colour: "yellow"//default pastel
+            });
         },
 
         deleteStickie(id) {
@@ -87,6 +89,14 @@ Vue.createApp({
             // In Commit 4:
             // - Call this method from mounted().
             // - Remove hard-coded notes from Commit 2.
+        }, 
+
+        //QUESTION 10////////////
+        cycleColour(id) {
+            const colours = ["yellow", "green", "blue", "pink"];
+            const sticky = this.stickies.find(s => s.id === id);
+            const currentIndex = colours.indexOf(sticky.colour);
+            sticky.colour = colours[(currentIndex + 1) % colours.length];
         }
     },
 
